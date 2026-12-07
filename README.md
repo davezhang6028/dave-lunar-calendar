@@ -34,7 +34,7 @@
 
 ### 2. 推送代码到 GitHub
 ```bash
-git remote add origin https://github.com/<你的用户名>/<仓库名>.git
+git remote add origin https://github.com/davezhang6028/dave-lunar-calendar.git
 git push -u origin main
 ```
 
@@ -43,13 +43,13 @@ git push -u origin main
 2. 在 **Build and deployment → Source** 选择 **Deploy from a branch**。
 3. **Branch** 选择 `main`，目录选择 `/docs`，点击 **Save**。
 4. 等待约 1 分钟刷新页面，即可获得永久 HTTPS 订阅地址：
-   - **GitHub Pages 永久订阅链接（推荐）**：
+   - **GitHub Pages 永久订阅链接（推荐，开启 Pages 后生效）**：
      ```text
-     https://<你的用户名>.github.io/<仓库名>/lunar-fortune.ics
+     https://davezhang6028.github.io/dave-lunar-calendar/lunar-fortune.ics
      ```
-   - **备用 Raw 永久订阅链接（无需等 Pages 构建）**：
+   - **备用 Raw 永久订阅链接（推送后立即可用）**：
      ```text
-     https://raw.githubusercontent.com/<你的用户名>/<仓库名>/main/docs/lunar-fortune.ics
+     https://raw.githubusercontent.com/davezhang6028/dave-lunar-calendar/main/docs/lunar-fortune.ics
      ```
 
 ---
