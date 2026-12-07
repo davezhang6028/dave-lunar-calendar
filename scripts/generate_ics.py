@@ -1,25 +1,21 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-生成跨年度长期订阅的 Dave 农历运势日历（RFC 5545 标准 .ics 文件）。
-自动扫描 data/*.json（按年份排序，如 2027.json、2028.json...），合并输出至永久固定路径：
-  docs/lunar-fortune.ics
+生成跨年度、多成员长期订阅的农历运势日历（RFC 5545 标准 .ics 文件）。
+
+目录约定：
+  data/<member>/*.json  ->  docs/<output>.ics
+  - dave 目录固定输出至 docs/lunar-fortune.ics（保持已发布订阅链接永久不断链）
+  - 其他成员（如 data/wife/*.json）输出至 docs/<member>-lunar-fortune.ics
 
 方案 A：每个月度事件安排在「农历初一的前一天」09:00-09:30（Asia/Shanghai），
 并内嵌 VALARM（准点提醒），同时兼容 Apple 日历与 Google 日历默认通知机制。
-后续新增年份数据时，手机端无需重新订阅，会自动拉取新年度日程。
 """
 
 import json
 from datetime import datetime, timezone
 from pathlib import Path
 
-CALENDAR_NAME = "Dave农历运势日历"
-CALENDAR_DESC = (
-    "Dave个人跨年度农历月度运势与宜忌提醒订阅日历。"
-    "每月农历初一前一天触发提醒，涵盖当月属性、运势概况、建议活动/佩戴及规避事项。"
-)
-PRODID = "-//Dave Personal Calendar//Lunar Fortune//ZH"
 TZID = "Asia/Shanghai"
 
 
@@ -101,24 +97,24 @@ def build_vevent(
     ]
 
 
-def load_all_years(data_dir: Path) -> list[dict]:
-    files = sorted(data_dir.glob("*.json"))
-    if not files:
-        raise FileNotFoundError(f"未在 {data_dir} 下找到任何年度 JSON 数据文件")
-    return [json.loads(f.read_text(encoding="utf-8")) for f in files]
-
-
-def generate_ics(years_data: list[dict]) -> str:
+def generate_ics_for_member(member_id: str, years_data: list[dict]) -> str:
     dtstamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+    owner = years_data[0].get("owner_alias", member_id)
+    cal_name = f"{owner}农历运势日历"
+    cal_desc = (
+        f"{owner}个人跨年度农历月度运势与宜忌提醒订阅日历。"
+        "每月农历初一前一天触发提醒，涵盖当月属性、运势概况、建议活动/佩戴及规避事项。"
+    )
+    prodid = f"-//{owner} Personal Calendar//Lunar Fortune//ZH"
 
     lines = [
         "BEGIN:VCALENDAR",
         "VERSION:2.0",
-        f"PRODID:{PRODID}",
+        f"PRODID:{prodid}",
         "CALSCALE:GREGORIAN",
         "METHOD:PUBLISH",
-        f"X-WR-CALNAME:{escape_ics_text(CALENDAR_NAME)}",
-        f"X-WR-CALDESC:{escape_ics_text(CALENDAR_DESC)}",
+        f"X-WR-CALNAME:{escape_ics_text(cal_name)}",
+        f"X-WR-CALDESC:{escape_ics_text(cal_desc)}",
         f"X-WR-TIMEZONE:{TZID}",
         "REFRESH-INTERVAL;VALUE=DURATION:P1D",
         "X-PUBLISHED-TTL:P1D",
@@ -135,9 +131,8 @@ def generate_ics(years_data: list[dict]) -> str:
 
     for yd in years_data:
         year = yd["year"]
-        owner = yd.get("owner_alias", "Dave")
+        owner_alias = yd.get("owner_alias", owner)
 
-        # 1. 年度总览事件（可选）
         ov = yd.get("overview_event")
         if ov:
             lines.extend(
@@ -152,12 +147,11 @@ def generate_ics(years_data: list[dict]) -> str:
                 )
             )
 
-        # 2. 各农历月度提醒事件（农历初一前一天 09:00-09:30）
         for m in yd["months"]:
             is_leap = m.get("is_leap", False)
             leap_tag = "leap-" if is_leap else ""
-            uid = f"dave-lunar-fortune-{year}-{leap_tag}m{m['month_num']:02d}@personal-calendar"
-            summary = f"【明日农历{m['lunar_label']}初一·{m['attribute']}】{owner}当月运势与宜忌提醒"
+            uid = f"{member_id}-lunar-fortune-{year}-{leap_tag}m{m['month_num']:02d}@personal-calendar"
+            summary = f"【明日农历{m['lunar_label']}初一·{m['attribute']}】{owner_alias}当月运势与宜忌提醒"
             description = build_monthly_description(yd, m)
             lines.extend(
                 build_vevent(
@@ -176,18 +170,34 @@ def generate_ics(years_data: list[dict]) -> str:
     return "\r\n".join(folded) + "\r\n"
 
 
+def get_output_filename(member_id: str) -> str:
+    # 保持 Dave 已发布的订阅链接永久不变
+    if member_id == "dave":
+        return "lunar-fortune.ics"
+    return f"{member_id}-lunar-fortune.ics"
+
+
 def main() -> None:
     root = Path(__file__).resolve().parent.parent
     data_dir = root / "data"
-    out_path = root / "docs" / "lunar-fortune.ics"
-    out_path.parent.mkdir(parents=True, exist_ok=True)
+    docs_dir = root / "docs"
+    docs_dir.mkdir(parents=True, exist_ok=True)
 
-    years_data = load_all_years(data_dir)
-    ics_content = generate_ics(years_data)
-    out_path.write_bytes(ics_content.encode("utf-8"))
+    member_dirs = sorted(p for p in data_dir.iterdir() if p.is_dir())
+    if not member_dirs:
+        raise FileNotFoundError(f"未在 {data_dir} 下找到任何成员数据目录")
 
-    year_list = ", ".join(str(y["year"]) for y in years_data)
-    print(f"Generated {out_path} for years [{year_list}] ({len(ics_content.encode('utf-8'))} bytes)")
+    for member_dir in member_dirs:
+        member_id = member_dir.name
+        files = sorted(member_dir.glob("*.json"))
+        if not files:
+            continue
+        years_data = [json.loads(f.read_text(encoding="utf-8")) for f in files]
+        ics_content = generate_ics_for_member(member_id, years_data)
+        out_path = docs_dir / get_output_filename(member_id)
+        out_path.write_bytes(ics_content.encode("utf-8"))
+        year_list = ", ".join(str(y["year"]) for y in years_data)
+        print(f"Generated {out_path} [{member_id}: {year_list}] ({len(ics_content.encode('utf-8'))} bytes)")
 
 
 if __name__ == "__main__":

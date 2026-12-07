@@ -13,14 +13,17 @@
 
 ```text
 .
+├── Dave/
+│   ├── 2027年运势校对清单.md     # Dave 2027 年多源交叉校对清单
+│   └── 原始资料/                 # 本地私人原始录音与图片（已被 .gitignore 严格排除，不上传 GitHub）
 ├── data/
-│   └── 2027.json                # 2027 丁未年结构化运势数据（2028 年新增 2028.json 即可）
+│   └── dave/
+│       └── 2027.json            # Dave 2027 丁未年结构化数据（未来新增 2028.json；其他成员新增 data/<代号>/）
 ├── docs/
-│   └── lunar-fortune.ics        # 永久固定地址的标准 RFC 5545 订阅日历文件
+│   └── lunar-fortune.ics        # Dave 永久固定地址的标准 RFC 5545 订阅日历文件
 ├── scripts/
-│   ├── generate_ics.py          # 自动合并 data/*.json 生成统一 .ics（Python 零依赖）
+│   ├── generate_ics.py          # 自动按成员合并 data/<member>/*.json 生成独立 .ics
 │   └── validate_ics.py          # 自动化合规、UID 唯一性、脱敏与日期校验脚本
-├── 2027年运势校对清单.md         # 2027 年多源交叉校对后的最终文字清单
 └── README.md                    # 发布、年度扩充与跨平台订阅操作指南
 ```
 
@@ -43,7 +46,11 @@ git push -u origin main
 2. 在 **Build and deployment → Source** 选择 **Deploy from a branch**。
 3. **Branch** 选择 `main`，目录选择 `/docs`，点击 **Save**。
 4. 等待约 1 分钟刷新页面，即可获得永久 HTTPS 订阅地址：
-   - **GitHub Pages 永久订阅链接（推荐，开启 Pages 后生效）**：
+   - **国内直连 CDN 镜像订阅链接（免代理推荐）**：
+     ```text
+     https://fastly.jsdelivr.net/gh/davezhang6028/dave-lunar-calendar@main/docs/lunar-fortune.ics
+     ```
+   - **GitHub Pages 永久订阅链接（开启 Pages 后生效）**：
      ```text
      https://davezhang6028.github.io/dave-lunar-calendar/lunar-fortune.ics
      ```
