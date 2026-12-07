@@ -1,0 +1,350 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Dave Personal Calendar//Lunar Fortune 2027//ZH
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:2027丁未年·Dave农历运势日历
+X-WR-CALDESC:2027丁未年（属羊）Dave个人农历月度运势与宜忌
+ 提醒日历。每月农历初一前一天触发提醒，涵盖当月属
+ 性、运势概况、建议活动/佩戴及规避事项。
+X-WR-TIMEZONE:Asia/Shanghai
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+X-PUBLISHED-TTL:P1D
+BEGIN:VTIMEZONE
+TZID:Asia/Shanghai
+BEGIN:STANDARD
+DTSTART:19700101T000000
+TZOFFSETFROM:+0800
+TZOFFSETTO:+0800
+TZNAME:CST
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:dave-lunar-fortune-2027-overview@personal-calendar
+DTSTAMP:20261207T082330Z
+DTSTART;TZID=Asia/Shanghai:20270205T083000
+DTEND;TZID=Asia/Shanghai:20270205T090000
+SUMMARY:【2027丁未年总览】Dave全年运势、大运与化解五鬼
+ 凶星提醒
+DESCRIPTION:✨ 2027 丁未年（属猪）全年整体运势总览\n━━
+ ━━━━━━━━━━━━━━━━━━\n【凶星与化解
+ 】\n• 今年不犯太岁，但犯「五鬼凶星」，易因小人破
+ 财、引发官司是非或意外伤害。\n• 建议：可做化解凶
+ 星（方式与拜太岁相近）；正月可佩戴「化凶星手绳」
+ （注意与化太岁手绳不同）。\n\n【流年格局】\n• 2027 
+ 丁未流年对应壬申日格（水），呈「正财、正官」格局
+ ，有财有官，整体事业运势很好。\n\n【大运提示（2024–
+ 2033 丁巳大运）】\n• 财星旺盛：易「贪财坏印」，需重
+ 点关注长辈身体健康。\n• 财生官：易引发口舌是非甚
+ 至官非，日常需注意合规与沟通。\n• 印旺：亦会克及
+ 自身身体，注意劳逸结合。\n\n【体质与健康】\n• 八字
+ 缺火，对应心脏及心血管功能。\n• 全年务必少喝酒，
+ 定期关注心血管相关指标（如低密度脂蛋白等）。
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0M
+DESCRIPTION:【2027丁未年总览】Dave全年运势、大运与化解五
+ 鬼凶星提醒
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:dave-lunar-fortune-2027-m01@personal-calendar
+DTSTAMP:20261207T082330Z
+DTSTART;TZID=Asia/Shanghai:20270205T090000
+DTEND;TZID=Asia/Shanghai:20270205T093000
+SUMMARY:【明日农历正月初一·食神月】Dave当月运势与宜忌
+ 提醒
+DESCRIPTION:📅 明日为 2027 丁未年农历正月初一（公历 2027-0
+ 2-06（周六，春节））\n━━━━━━━━━━━━━━
+ ━━━━━━\n【当月属性】食神月\n【运势概况】食神
+ 月，运势向好，口福运多、应酬也多。\n\n✅ 宜 / 建议活
+ 动与佩戴：\n• 可佩戴「化凶星手绳」（注意与化太岁
+ 手绳不同）\n• 关注心脏及心血管功能，定期留意低密
+ 度脂蛋白等指标\n\n⚠️ 忌 / 规避事项、方位与生肖：\n
+ • 少喝酒（应酬多更需严格节制）\n• 不参加白事\n• 
+ 尽量不要探望病人\n• 少接触属蛇的人\n• 东面尽量不
+ 去\n\n💡 全年常驻提醒：2027 犯五鬼凶星，少喝酒护心血
+ 管，多关心长辈健康。
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0M
+DESCRIPTION:【明日农历正月初一·食神月】Dave当月运势与宜
+ 忌提醒
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:dave-lunar-fortune-2027-m02@personal-calendar
+DTSTAMP:20261207T082330Z
+DTSTART;TZID=Asia/Shanghai:20270307T090000
+DTEND;TZID=Asia/Shanghai:20270307T093000
+SUMMARY:【明日农历二月初一·伤官月】Dave当月运势与宜忌
+ 提醒
+DESCRIPTION:📅 明日为 2027 丁未年农历二月初一（公历 2027-0
+ 3-08（周一））\n━━━━━━━━━━━━━━━━━
+ ━━━\n【当月属性】伤官月\n【运势概况】伤官月，容
+ 易引发口舌是非，甚至官非。\n\n✅ 宜 / 建议活动与佩戴
+ ：\n• 适合佩戴「茶晶」\n• 日常谨言慎行，远离是非
+ 争执与合规纠纷\n\n⚠️ 忌 / 规避事项、方位与生肖：\n
+ • 绿色衣服少穿\n• 格子衣服少穿\n• 西面尽量不去\n\n
+ 💡 全年常驻提醒：2027 犯五鬼凶星，少喝酒护心血管，
+ 多关心长辈健康。
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0M
+DESCRIPTION:【明日农历二月初一·伤官月】Dave当月运势与宜
+ 忌提醒
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:dave-lunar-fortune-2027-m03@personal-calendar
+DTSTAMP:20261207T082330Z
+DTSTART;TZID=Asia/Shanghai:20270406T090000
+DTEND;TZID=Asia/Shanghai:20270406T093000
+SUMMARY:【明日农历三月初一·七杀月】Dave当月运势与宜忌
+ 提醒
+DESCRIPTION:📅 明日为 2027 丁未年农历三月初一（公历 2027-0
+ 4-07（周三））\n━━━━━━━━━━━━━━━━━
+ ━━━\n【当月属性】七杀月\n【运势概况】七杀月，需
+ 注意规避各类风险与压力。\n\n✅ 宜 / 建议活动与佩戴：
+ \n• 适合佩戴「木质手饰（首饰）」\n\n⚠️ 忌 / 规避事
+ 项、方位与生肖：\n• 西面尽量不去\n• 少接触属龙的
+ 人\n\n💡 全年常驻提醒：2027 犯五鬼凶星，少喝酒护心血
+ 管，多关心长辈健康。
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0M
+DESCRIPTION:【明日农历三月初一·七杀月】Dave当月运势与宜
+ 忌提醒
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:dave-lunar-fortune-2027-m04@personal-calendar
+DTSTAMP:20261207T082330Z
+DTSTART;TZID=Asia/Shanghai:20270505T090000
+DTEND;TZID=Asia/Shanghai:20270505T093000
+SUMMARY:【明日农历四月初一·财运旺月】Dave当月运势与宜
+ 忌提醒
+DESCRIPTION:📅 明日为 2027 丁未年农历四月初一（公历 2027-0
+ 5-06（周四））\n━━━━━━━━━━━━━━━━━
+ ━━━\n【当月属性】财运旺月\n【运势概况】财运旺盛
+ ，正财、偏财都很旺。\n\n✅ 宜 / 建议活动与佩戴：\n• 
+ 适合佩戴「木质手饰（首饰）」\n• 多关心长辈身体健
+ 康\n\n⚠️ 忌 / 规避事项、方位与生肖：\n• 北面尽量不
+ 去\n\n💡 全年常驻提醒：2027 犯五鬼凶星，少喝酒护心血
+ 管，多关心长辈健康。
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0M
+DESCRIPTION:【明日农历四月初一·财运旺月】Dave当月运势与
+ 宜忌提醒
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:dave-lunar-fortune-2027-m05@personal-calendar
+DTSTAMP:20261207T082330Z
+DTSTART;TZID=Asia/Shanghai:20270604T090000
+DTEND;TZID=Asia/Shanghai:20270604T093000
+SUMMARY:【明日农历五月初一·偏财旺月】Dave当月运势与宜
+ 忌提醒
+DESCRIPTION:📅 明日为 2027 丁未年农历五月初一（公历 2027-0
+ 6-05（周六））\n━━━━━━━━━━━━━━━━━
+ ━━━\n【当月属性】偏财旺月\n【运势概况】偏财很旺
+ 。\n\n✅ 宜 / 建议活动与佩戴：\n• 把握偏财机会，保持
+ 稳健作息与情绪平和\n\n⚠️ 忌 / 规避事项、方位与生肖
+ ：\n• 少喝酒\n• 西面尽量不去\n• 少接触属猴的人\n\n
+ 💡 全年常驻提醒：2027 犯五鬼凶星，少喝酒护心血管，
+ 多关心长辈健康。
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0M
+DESCRIPTION:【明日农历五月初一·偏财旺月】Dave当月运势与
+ 宜忌提醒
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:dave-lunar-fortune-2027-m06@personal-calendar
+DTSTAMP:20261207T082330Z
+DTSTART;TZID=Asia/Shanghai:20270703T090000
+DTEND;TZID=Asia/Shanghai:20270703T093000
+SUMMARY:【明日农历六月初一·事业财运上升·身弱月】Dave
+ 当月运势与宜忌提醒
+DESCRIPTION:📅 明日为 2027 丁未年农历六月初一（公历 2027-0
+ 7-04（周日））\n━━━━━━━━━━━━━━━━━
+ ━━━\n【当月属性】事业财运上升·身弱月\n【运势概
+ 况】整体事业运、财运上升，但自身身体偏弱，容易遇
+ 小关口。\n\n✅ 宜 / 建议活动与佩戴：\n• 顺势推进事业
+ 与财务，同时加强休息与身体调养\n\n⚠️ 忌 / 规避事项
+ 、方位与生肖：\n• 少喝酒\n• 少接触属蛇的人\n• 北
+ 面尽量不去\n\n💡 全年常驻提醒：2027 犯五鬼凶星，少喝
+ 酒护心血管，多关心长辈健康。
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0M
+DESCRIPTION:【明日农历六月初一·事业财运上升·身弱月】Da
+ ve当月运势与宜忌提醒
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:dave-lunar-fortune-2027-m07@personal-calendar
+DTSTAMP:20261207T082330Z
+DTSTART;TZID=Asia/Shanghai:20270801T090000
+DTEND;TZID=Asia/Shanghai:20270801T093000
+SUMMARY:【明日农历七月初一·七杀月】Dave当月运势与宜忌
+ 提醒
+DESCRIPTION:📅 明日为 2027 丁未年农历七月初一（公历 2027-0
+ 8-02（周一））\n━━━━━━━━━━━━━━━━━
+ ━━━\n【当月属性】七杀月\n【运势概况】七杀月，需
+ 注意规避风险。\n\n✅ 宜 / 建议活动与佩戴：\n• 可佩戴
+ 「木质手饰（首饰）」\n\n⚠️ 忌 / 规避事项、方位与生
+ 肖：\n• 不要探望病人\n• 西北方向尽量不去\n• 少接
+ 触属猴的人\n\n💡 全年常驻提醒：2027 犯五鬼凶星，少喝
+ 酒护心血管，多关心长辈健康。
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0M
+DESCRIPTION:【明日农历七月初一·七杀月】Dave当月运势与宜
+ 忌提醒
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:dave-lunar-fortune-2027-m08@personal-calendar
+DTSTAMP:20261207T082330Z
+DTSTART;TZID=Asia/Shanghai:20270831T090000
+DTEND;TZID=Asia/Shanghai:20270831T093000
+SUMMARY:【明日农历八月初一·正印正官月】Dave当月运势与
+ 宜忌提醒
+DESCRIPTION:📅 明日为 2027 丁未年农历八月初一（公历 2027-0
+ 9-01（周三））\n━━━━━━━━━━━━━━━━━
+ ━━━\n【当月属性】正印正官月\n【运势概况】正印正
+ 官月，对事业有利；但容易破财。\n\n✅ 宜 / 建议活动与
+ 佩戴：\n• 专注事业推进与职场发展\n• 财务上以稳健
+ 防守为主\n\n⚠️ 忌 / 规避事项、方位与生肖：\n• 投资
+ 方面务必谨慎（容易破财）\n• 西面尽量不去\n\n💡 全
+ 年常驻提醒：2027 犯五鬼凶星，少喝酒护心血管，多关心
+ 长辈健康。
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0M
+DESCRIPTION:【明日农历八月初一·正印正官月】Dave当月运势
+ 与宜忌提醒
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:dave-lunar-fortune-2027-m09@personal-calendar
+DTSTAMP:20261207T082330Z
+DTSTART;TZID=Asia/Shanghai:20270929T090000
+DTEND;TZID=Asia/Shanghai:20270929T093000
+SUMMARY:【明日农历九月初一·生日月】Dave当月运势与宜忌
+ 提醒
+DESCRIPTION:📅 明日为 2027 丁未年农历九月初一（公历 2027-0
+ 9-30（周四））\n━━━━━━━━━━━━━━━━━
+ ━━━\n【当月属性】生日月\n【运势概况】生日月，生
+ 日前后需多加注意。\n\n✅ 宜 / 建议活动与佩戴：\n• 生
+ 日前后尽量早点回家（早归）\n• 适合佩戴「茶晶」\n\n
+ ⚠️ 忌 / 规避事项、方位与生肖：\n• 生日不建议大办
+ 宴席\n• 少喝酒\n• 西北方向尽量不去\n• 少接触属蛇
+ 的人\n\n💡 全年常驻提醒：2027 犯五鬼凶星，少喝酒护心
+ 血管，多关心长辈健康。
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0M
+DESCRIPTION:【明日农历九月初一·生日月】Dave当月运势与宜
+ 忌提醒
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:dave-lunar-fortune-2027-m10@personal-calendar
+DTSTAMP:20261207T082330Z
+DTSTART;TZID=Asia/Shanghai:20271028T090000
+DTEND;TZID=Asia/Shanghai:20271028T093000
+SUMMARY:【明日农历十月初一·劫财月】Dave当月运势与宜忌
+ 提醒
+DESCRIPTION:📅 明日为 2027 丁未年农历十月初一（公历 2027-1
+ 0-29（周五））\n━━━━━━━━━━━━━━━━━
+ ━━━\n【当月属性】劫财月\n【运势概况】劫财月，不
+ 宜投资；对家人及长辈身体有一定影响。\n\n✅ 宜 / 建议
+ 活动与佩戴：\n• 可烧香、拜佛祈福\n• 多关注家人及
+ 长辈身体健康\n\n⚠️ 忌 / 规避事项、方位与生肖：\n• 
+ 不要投资风险类公司或理财产品\n• 少接触属蛇的人\n•
+  北面尽量不去\n\n💡 全年常驻提醒：2027 犯五鬼凶星，
+ 少喝酒护心血管，多关心长辈健康。
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0M
+DESCRIPTION:【明日农历十月初一·劫财月】Dave当月运势与宜
+ 忌提醒
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:dave-lunar-fortune-2027-m11@personal-calendar
+DTSTAMP:20261207T082330Z
+DTSTART;TZID=Asia/Shanghai:20271127T090000
+DTEND;TZID=Asia/Shanghai:20271127T093000
+SUMMARY:【明日农历十一月初一·劫财月】Dave当月运势与宜
+ 忌提醒
+DESCRIPTION:📅 明日为 2027 丁未年农历十一月初一（公历 202
+ 7-11-28（周日））\n━━━━━━━━━━━━━━━━
+ ━━━━\n【当月属性】劫财月\n【运势概况】连续第二
+ 个月劫财月，容易破财。\n\n✅ 宜 / 建议活动与佩戴：\n
+ • 适合主动花钱、添置物品（主动消费以应破财之象）\
+ n• 适合佩戴「木质手饰（首饰）」\n• 注意长辈身体健
+ 康\n\n⚠️ 忌 / 规避事项、方位与生肖：\n• 北面尽量不
+ 去\n• 少接触属猴的人\n\n💡 全年常驻提醒：2027 犯五鬼
+ 凶星，少喝酒护心血管，多关心长辈健康。
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0M
+DESCRIPTION:【明日农历十一月初一·劫财月】Dave当月运势与
+ 宜忌提醒
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:dave-lunar-fortune-2027-m12@personal-calendar
+DTSTAMP:20261207T082330Z
+DTSTART;TZID=Asia/Shanghai:20271227T090000
+DTEND;TZID=Asia/Shanghai:20271227T093000
+SUMMARY:【明日农历十二月初一·犯七杀·事业小人月】Dave
+ 当月运势与宜忌提醒
+DESCRIPTION:📅 明日为 2027 丁未年农历十二月初一（公历 202
+ 7-12-28（周二））\n━━━━━━━━━━━━━━━━
+ ━━━━\n【当月属性】犯七杀·事业小人月\n【运势概
+ 况】有点犯七杀，事业内容易犯小人。\n\n✅ 宜 / 建议活
+ 动与佩戴：\n• 可佩戴「茶晶」\n• 职场与事业内多加
+ 留心防范小人\n• 外出注意交通安全\n\n⚠️ 忌 / 规避事
+ 项、方位与生肖：\n• 严防出行安全隐患\n• 西面尽量
+ 不去\n• 少接触属蛇的人\n\n💡 全年常驻提醒：2027 犯五
+ 鬼凶星，少喝酒护心血管，多关心长辈健康。
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0M
+DESCRIPTION:【明日农历十二月初一·犯七杀·事业小人月】Da
+ ve当月运势与宜忌提醒
+END:VALARM
+END:VEVENT
+END:VCALENDAR
