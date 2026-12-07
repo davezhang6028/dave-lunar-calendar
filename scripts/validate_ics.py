@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""自动化校验 docs/lunar-fortune-2027.ics 的 RFC 5545 合规性、脱敏与日期/内容准确性。"""
+"""自动化校验 docs/lunar-fortune.ics 的 RFC 5545 合规性、脱敏与多年度数据一致性。"""
 
+import json
 import re
 import sys
 from pathlib import Path
 
-EXPECTED_REMINDER_DATES = {
+EXPECTED_2027_REMINDER_DATES = {
     1: "20270205",
     2: "20270307",
     3: "20270406",
@@ -28,9 +29,9 @@ def unfold_ics(raw_text: str) -> list[str]:
 
 def main() -> None:
     root = Path(__file__).resolve().parent.parent
-    ics_path = root / "docs" / "lunar-fortune-2027.ics"
-    raw_bytes = ics_path.read_bytes()
-    raw_text = raw_bytes.decode("utf-8")
+    ics_path = root / "docs" / "lunar-fortune.ics"
+    data_files = sorted((root / "data").glob("*.json"))
+    raw_text = ics_path.read_bytes().decode("utf-8")
 
     errors: list[str] = []
 
@@ -39,8 +40,7 @@ def main() -> None:
         errors.append("发现非 CRLF (\\r\\n) 换行符")
 
     # 2. RFC 5545 75-octet 折行检查
-    physical_lines = raw_text.split("\r\n")
-    for idx, line in enumerate(physical_lines, start=1):
+    for idx, line in enumerate(raw_text.split("\r\n"), start=1):
         byte_len = len(line.encode("utf-8"))
         if byte_len > 75:
             errors.append(f"第 {idx} 行超出 75 字节限制 ({byte_len} bytes): {line[:40]}...")
@@ -74,39 +74,48 @@ def main() -> None:
                 k, v = line.split(":", 1)
                 cur[k.split(";")[0]] = v
 
-    if len(events) != 13:
-        errors.append(f"期望 13 个 VEVENT（1 全年总览 + 12 月度提醒），实际为 {len(events)}")
+    expected_total = 0
+    for df in data_files:
+        yd = json.loads(df.read_text(encoding="utf-8"))
+        expected_total += len(yd["months"]) + (1 if yd.get("overview_event") else 0)
 
-    seen_months = {}
+    if len(events) != expected_total:
+        errors.append(f"期望 {expected_total} 个 VEVENT，实际为 {len(events)}")
+
+    seen_uids = set()
+    seen_2027_months = {}
     for ev in events:
-        if ev.get("alarms", 0) < 1:
-            errors.append(f"事件缺少 VALARM: {ev.get('UID')}")
         uid = ev.get("UID", "")
-        m = re.search(r"-m(\d{2})@", uid)
+        if uid in seen_uids:
+            errors.append(f"发现重复 UID: {uid}")
+        seen_uids.add(uid)
+
+        if ev.get("alarms", 0) < 1:
+            errors.append(f"事件缺少 VALARM: {uid}")
+
+        m = re.search(r"-2027-m(\d{2})@", uid)
         if m:
             month_num = int(m.group(1))
-            dtstart = ev.get("DTSTART", "")
-            date_part = dtstart.split("T")[0]
-            seen_months[month_num] = (date_part, ev.get("SUMMARY", ""), ev.get("DESCRIPTION", ""))
+            date_part = ev.get("DTSTART", "").split("T")[0]
+            seen_2027_months[month_num] = (date_part, ev.get("SUMMARY", ""), ev.get("DESCRIPTION", ""))
 
-    # 5. 逐月日期与关键勘误点检查
-    for m_num, expected_date in EXPECTED_REMINDER_DATES.items():
-        if m_num not in seen_months:
-            errors.append(f"缺少农历 {m_num} 月事件")
+    # 5. 2027 逐月日期与关键勘误点检查
+    for m_num, expected_date in EXPECTED_2027_REMINDER_DATES.items():
+        if m_num not in seen_2027_months:
+            errors.append(f"缺少 2027 农历 {m_num} 月事件")
             continue
-        actual_date, summary, desc = seen_months[m_num]
+        actual_date, summary, desc = seen_2027_months[m_num]
         if actual_date != expected_date:
-            errors.append(f"农历 {m_num} 月提醒日期错误: 期望 {expected_date}, 实际 {actual_date}")
+            errors.append(f"2027 农历 {m_num} 月提醒日期错误: 期望 {expected_date}, 实际 {actual_date}")
         if "宜" not in desc or "忌" not in desc:
-            errors.append(f"农历 {m_num} 月缺少具体宜/忌建议内容")
+            errors.append(f"2027 农历 {m_num} 月缺少具体宜/忌建议内容")
 
-    # 关键勘误验证
-    if "属龙" in seen_months[2][2]:
-        errors.append("二月事件中误包含了「属龙」（应仅在三月）")
-    if "属龙" not in seen_months[3][2]:
-        errors.append("三月事件中缺少「属龙」规避提示")
-    if "事业内" not in seen_months[12][2]:
-        errors.append("十二月事件中缺少「事业内」犯小人限定")
+    if "属龙" in seen_2027_months[2][2]:
+        errors.append("2027 二月事件中误包含了「属龙」（应仅在三月）")
+    if "属龙" not in seen_2027_months[3][2]:
+        errors.append("2027 三月事件中缺少「属龙」规避提示")
+    if "事业内" not in seen_2027_months[12][2]:
+        errors.append("2027 十二月事件中缺少「事业内」犯小人限定")
 
     if errors:
         print("❌ 校验失败：")
@@ -116,9 +125,10 @@ def main() -> None:
 
     print("✅ 全部校验通过！")
     print(f"   - 文件路径: {ics_path}")
-    print(f"   - 事件总数: {len(events)}（1 全年总览 + 12 月度初一前一天提醒）")
+    print(f"   - 已加载年度数据: {[f.stem for f in data_files]}")
+    print(f"   - 事件总数: {len(events)}（UID 全部唯一）")
     print("   - RFC 5545 规范: CRLF 换行、UTF-8 ≤75 字节折行、VTIMEZONE、VALARM 全部合格")
-    print("   - 隐私脱敏与多源勘误: 已通过（使用 Dave 脱敏；二月已剔除属龙；十二月已补全事业内小人）")
+    print("   - 隐私脱敏与多源勘误: 已通过（Dave 脱敏；2027 二月无属龙；十二月含事业内小人）")
 
 
 if __name__ == "__main__":
