@@ -50,9 +50,10 @@ def validate_member(member_dir: Path, docs_dir: Path) -> list[str]:
         if byte_len > 75:
             errors.append(f"[{member_id}] 第 {idx} 行超出 75 字节限制 ({byte_len} bytes)")
 
-    forbidden_name = "\u5f20\u4f73\u70e8"
-    if forbidden_name in raw_text:
-        errors.append(f"[{member_id}] 隐私检查失败：.ics 中包含未脱敏姓名")
+    forbidden_names = ["\u5f20\u4f73\u70e8", "\u5f20\u76c8\u76c8", "\u76c8\u76c8"]
+    for forbidden_name in forbidden_names:
+        if forbidden_name in raw_text:
+            errors.append(f"[{member_id}] 隐私检查失败：.ics 中包含未脱敏姓名")
 
     lines = unfold_ics(raw_text)
     if lines[0] != "BEGIN:VCALENDAR" or lines[-2] != "END:VCALENDAR":
@@ -95,29 +96,44 @@ def validate_member(member_dir: Path, docs_dir: Path) -> list[str]:
         if ev.get("alarms", 0) < 1:
             errors.append(f"[{member_id}] 事件缺少 VALARM: {uid}")
 
-        if member_id == "dave":
+        if member_id in ("dave", "lisa"):
             m = re.search(r"-2027-m(\d{2})@", uid)
             if m:
                 month_num = int(m.group(1))
                 date_part = ev.get("DTSTART", "").split("T")[0]
                 seen_2027_months[month_num] = (date_part, ev.get("SUMMARY", ""), ev.get("DESCRIPTION", ""))
 
-    if member_id == "dave":
+    if member_id in ("dave", "lisa"):
         for m_num, expected_date in EXPECTED_2027_REMINDER_DATES.items():
             if m_num not in seen_2027_months:
-                errors.append(f"[dave] 缺少 2027 农历 {m_num} 月事件")
+                errors.append(f"[{member_id}] 缺少 2027 农历 {m_num} 月事件")
                 continue
             actual_date, _, desc = seen_2027_months[m_num]
             if actual_date != expected_date:
-                errors.append(f"[dave] 2027 农历 {m_num} 月日期错误: 期望 {expected_date}, 实际 {actual_date}")
+                errors.append(f"[{member_id}] 2027 农历 {m_num} 月日期错误: 期望 {expected_date}, 实际 {actual_date}")
             if "宜" not in desc or "忌" not in desc:
-                errors.append(f"[dave] 2027 农历 {m_num} 月缺少宜/忌内容")
+                errors.append(f"[{member_id}] 2027 农历 {m_num} 月缺少宜/忌内容")
+
+    if member_id == "dave":
         if "属龙" in seen_2027_months[2][2]:
             errors.append("[dave] 2027 二月误包含「属龙」")
         if "属龙" not in seen_2027_months[3][2]:
             errors.append("[dave] 2027 三月缺少「属龙」")
         if "事业内" not in seen_2027_months[12][2]:
             errors.append("[dave] 2027 十二月缺少「事业内」")
+
+    if member_id == "lisa":
+        overview_descs = [ev.get("DESCRIPTION", "") for ev in events if "-2027-overview@" in ev.get("UID", "")]
+        if not overview_descs or "戊申日格" not in overview_descs[0]:
+            errors.append("[lisa] 2027 总览缺少「戊申日格」")
+        if overview_descs and "戊寅日格" in overview_descs[0]:
+            errors.append("[lisa] 2027 总览误包含「戊寅日格」")
+        if "出生地" in seen_2027_months[1][2]:
+            errors.append("[lisa] 2027 正月误包含「出生地」")
+        if "米色" not in seen_2027_months[8][2] or "咖啡色" not in seen_2027_months[8][2]:
+            errors.append("[lisa] 2027 八月缺少旺运色「米色、咖啡色」")
+        if "西面" not in seen_2027_months[11][2]:
+            errors.append("[lisa] 2027 十一月缺少「西面」")
 
     if not errors:
         print(f"✅ [{member_id}] 校验通过 -> {ics_path.name} ({len(events)} 条日程, 年份 {[f.stem for f in data_files]})")

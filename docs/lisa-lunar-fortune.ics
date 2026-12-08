@@ -1,0 +1,355 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Lisa Personal Calendar//Lunar Fortune//ZH
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Lisa农历运势日历
+X-WR-CALDESC:Lisa个人跨年度农历月度运势与宜忌提醒订阅日
+ 历。每月农历初一前一天触发提醒，涵盖当月属性、运
+ 势概况、建议活动/佩戴及规避事项。
+X-WR-TIMEZONE:Asia/Shanghai
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+X-PUBLISHED-TTL:P1D
+BEGIN:VTIMEZONE
+TZID:Asia/Shanghai
+BEGIN:STANDARD
+DTSTART:19700101T000000
+TZOFFSETFROM:+0800
+TZOFFSETTO:+0800
+TZNAME:CST
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:lisa-lunar-fortune-2027-overview@personal-calendar
+DTSTAMP:20261208T010916Z
+DTSTART;TZID=Asia/Shanghai:20270205T083000
+DTEND;TZID=Asia/Shanghai:20270205T090000
+SUMMARY:【2027丁未年总览】Lisa全年运势、大运与冲太岁化
+ 解提醒
+DESCRIPTION:✨ 2027 丁未年（属牛）全年整体运势总览\n━━
+ ━━━━━━━━━━━━━━━━━━\n【犯太岁与化
+ 解】\n• 今年属牛犯太岁且属于「冲太岁」（犯太岁中
+ 较重的类型）。\n• 建议：正月可佩戴「化太岁手绳」
+ ，亦可佩戴朱砂或南红。\n\n【流年格局】\n• 戊申日格
+ 对应 2027 丁未流年：丁为印星、未为比劫，呈「正印、
+ 比劫」流年。\n• 整体多月财运向好，且命理具有旺夫
+ 特点。\n\n【大运提示（2025–2034 丁亥大运）】\n• 逢五
+ 转运，目前处于丁亥大运中，转运过程不受明显影响，
+ 整体大运平稳。\n\n【体质与健康】\n• 八字五行火少，
+ 火对应心脏，全年需重点注意心脏保养（如无家族病史
+ ，风险较低）。\n• 丁亥大运虽为水克火，但整体大运
+ 平稳，健康风险可控。
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0M
+DESCRIPTION:【2027丁未年总览】Lisa全年运势、大运与冲太岁
+ 化解提醒
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:lisa-lunar-fortune-2027-m01@personal-calendar
+DTSTAMP:20261208T010916Z
+DTSTART;TZID=Asia/Shanghai:20270205T090000
+DTEND;TZID=Asia/Shanghai:20270205T093000
+SUMMARY:【明日农历正月初一·偏财七杀·旺夫月】Lisa当月
+ 运势与宜忌提醒
+DESCRIPTION:📅 明日为 2027 丁未年农历正月初一（公历 2027-0
+ 2-06（周六，春节））\n━━━━━━━━━━━━━━
+ ━━━━━━\n【当月属性】偏财七杀·旺夫月\n【运势
+ 概况】偏财七杀月，也是旺夫月；财运、偏财类运势很
+ 旺；自身身体稍加注意（无大问题）。\n\n✅ 宜 / 建议活
+ 动与佩戴：\n• 适合佩戴「朱砂」或「南红」\n• 适合
+ 佩戴「化太岁手绳」\n• 留意自身日常健康与休息\n\n⚠
+ ️ 忌 / 规避事项、方位与生肖：\n• 少接触属马的人\n
+ • 北面尽量不去\n\n💡 全年常驻提醒：2027 属牛冲太岁
+ （偏重），八字火少需重点保养心脏，整体大运平稳。
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0M
+DESCRIPTION:【明日农历正月初一·偏财七杀·旺夫月】Lisa当
+ 月运势与宜忌提醒
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:lisa-lunar-fortune-2027-m02@personal-calendar
+DTSTAMP:20261208T010916Z
+DTSTART;TZID=Asia/Shanghai:20270307T090000
+DTEND;TZID=Asia/Shanghai:20270307T093000
+SUMMARY:【明日农历二月初一·财生官·旺夫月】Lisa当月运
+ 势与宜忌提醒
+DESCRIPTION:📅 明日为 2027 丁未年农历二月初一（公历 2027-0
+ 3-08（周一））\n━━━━━━━━━━━━━━━━━
+ ━━━\n【当月属性】财生官·旺夫月\n【运势概况】财
+ 生官月，运势与财运向好，比较旺夫。\n\n✅ 宜 / 建议活
+ 动与佩戴：\n• 适合穿暖色系衣物\n• 适合佩戴「朱砂
+ 」（补火气）\n• 注意家人身体健康\n• 清明前后晚上
+ 早点回家\n\n⚠️ 忌 / 规避事项、方位与生肖：\n• 清明
+ 前后尽量少出门\n• 西面尽量不去\n• 少接触属羊的人\n
+ \n💡 全年常驻提醒：2027 属牛冲太岁（偏重），八字火
+ 少需重点保养心脏，整体大运平稳。
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0M
+DESCRIPTION:【明日农历二月初一·财生官·旺夫月】Lisa当月
+ 运势与宜忌提醒
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:lisa-lunar-fortune-2027-m03@personal-calendar
+DTSTAMP:20261208T010916Z
+DTSTART;TZID=Asia/Shanghai:20270406T090000
+DTEND;TZID=Asia/Shanghai:20270406T093000
+SUMMARY:【明日农历三月初一·七杀月】Lisa当月运势与宜忌
+ 提醒
+DESCRIPTION:📅 明日为 2027 丁未年农历三月初一（公历 2027-0
+ 4-07（周三））\n━━━━━━━━━━━━━━━━━
+ ━━━\n【当月属性】七杀月\n【运势概况】七杀月，财
+ 运挺好；但容易有小血光。\n\n✅ 宜 / 建议活动与佩戴：
+ \n• 把握良好财运，日常注意安全防护、谨防磕碰划伤\n
+ \n⚠️ 忌 / 规避事项、方位与生肖：\n• 少接触属狗的
+ 人\n• 西面尽量不去\n\n💡 全年常驻提醒：2027 属牛冲太
+ 岁（偏重），八字火少需重点保养心脏，整体大运平稳
+ 。
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0M
+DESCRIPTION:【明日农历三月初一·七杀月】Lisa当月运势与宜
+ 忌提醒
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:lisa-lunar-fortune-2027-m04@personal-calendar
+DTSTAMP:20261208T010916Z
+DTSTART;TZID=Asia/Shanghai:20270505T090000
+DTEND;TZID=Asia/Shanghai:20270505T093000
+SUMMARY:【明日农历四月初一·正印月】Lisa当月运势与宜忌
+ 提醒
+DESCRIPTION:📅 明日为 2027 丁未年农历四月初一（公历 2027-0
+ 5-06（周四））\n━━━━━━━━━━━━━━━━━
+ ━━━\n【当月属性】正印月\n【运势概况】正印月，整
+ 体财运向好。\n\n✅ 宜 / 建议活动与佩戴：\n• 适合佩戴
+ 「木质手饰（首饰）」\n• 与属猪者用餐时注意座位错
+ 开\n\n⚠️ 忌 / 规避事项、方位与生肖：\n• 少接触属猪
+ 的人（吃饭避免面对面）\n• 南面尽量不去\n\n💡 全年
+ 常驻提醒：2027 属牛冲太岁（偏重），八字火少需重点保
+ 养心脏，整体大运平稳。
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0M
+DESCRIPTION:【明日农历四月初一·正印月】Lisa当月运势与宜
+ 忌提醒
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:lisa-lunar-fortune-2027-m05@personal-calendar
+DTSTAMP:20261208T010916Z
+DTSTART;TZID=Asia/Shanghai:20270604T090000
+DTEND;TZID=Asia/Shanghai:20270604T093000
+SUMMARY:【明日农历五月初一·偏印·生日月】Lisa当月运势
+ 与宜忌提醒
+DESCRIPTION:📅 明日为 2027 丁未年农历五月初一（公历 2027-0
+ 6-05（周六））\n━━━━━━━━━━━━━━━━━
+ ━━━\n【当月属性】偏印·生日月\n【运势概况】偏印
+ 月且为生日月，火较旺；需主动花销，否则容易破财。\n
+ \n✅ 宜 / 建议活动与佩戴：\n• 适合烧香、拜佛祈福\n•
+  适合适当主动花销（花掉点钱以避免破财）\n\n⚠️ 忌 /
+  规避事项、方位与生肖：\n• 尽量不要往南面去旅游\n
+ • 少接触属马的人\n\n💡 全年常驻提醒：2027 属牛冲太
+ 岁（偏重），八字火少需重点保养心脏，整体大运平稳
+ 。
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0M
+DESCRIPTION:【明日农历五月初一·偏印·生日月】Lisa当月运
+ 势与宜忌提醒
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:lisa-lunar-fortune-2027-m06@personal-calendar
+DTSTAMP:20261208T010916Z
+DTSTART;TZID=Asia/Shanghai:20270703T090000
+DTEND;TZID=Asia/Shanghai:20270703T093000
+SUMMARY:【明日农历六月初一·正印比劫月】Lisa当月运势与
+ 宜忌提醒
+DESCRIPTION:📅 明日为 2027 丁未年农历六月初一（公历 2027-0
+ 7-04（周日））\n━━━━━━━━━━━━━━━━━
+ ━━━\n【当月属性】正印比劫月\n【运势概况】正印比
+ 劫月，容易破财。\n\n✅ 宜 / 建议活动与佩戴：\n• 适合
+ 佩戴「金发晶」\n• 多注意长辈身体健康\n\n⚠️ 忌 / 规
+ 避事项、方位与生肖：\n• 不要炒股及参与同类风险投
+ 资（容易破财）\n• 北面尽量不去\n• 少接触属羊的人\n
+ \n💡 全年常驻提醒：2027 属牛冲太岁（偏重），八字火
+ 少需重点保养心脏，整体大运平稳。
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0M
+DESCRIPTION:【明日农历六月初一·正印比劫月】Lisa当月运势
+ 与宜忌提醒
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:lisa-lunar-fortune-2027-m07@personal-calendar
+DTSTAMP:20261208T010916Z
+DTSTART;TZID=Asia/Shanghai:20270801T090000
+DTEND;TZID=Asia/Shanghai:20270801T093000
+SUMMARY:【明日农历七月初一·食神月】Lisa当月运势与宜忌
+ 提醒
+DESCRIPTION:📅 明日为 2027 丁未年农历七月初一（公历 2027-0
+ 8-02（周一））\n━━━━━━━━━━━━━━━━━
+ ━━━\n【当月属性】食神月\n【运势概况】食神月，口
+ 福运多、应酬也较多；容易崴脚。\n\n✅ 宜 / 建议活动与
+ 佩戴：\n• 晚上一定要早点回家\n• 适合佩戴「朱砂」
+ 或「南红」\n• 走路出行留意脚下安全、预防崴脚\n\n⚠
+ ️ 忌 / 规避事项、方位与生肖：\n• 忌晚上晚归\n• 少
+ 接触属马的人\n• 西面尽量不去\n\n💡 全年常驻提醒：20
+ 27 属牛冲太岁（偏重），八字火少需重点保养心脏，整
+ 体大运平稳。
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0M
+DESCRIPTION:【明日农历七月初一·食神月】Lisa当月运势与宜
+ 忌提醒
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:lisa-lunar-fortune-2027-m08@personal-calendar
+DTSTAMP:20261208T010916Z
+DTSTART;TZID=Asia/Shanghai:20270831T090000
+DTEND;TZID=Asia/Shanghai:20270831T093000
+SUMMARY:【明日农历八月初一·★伤官月（重点关注）】Lisa
+ 当月运势与宜忌提醒
+DESCRIPTION:📅 明日为 2027 丁未年农历八月初一（公历 2027-0
+ 9-01（周三））\n━━━━━━━━━━━━━━━━━
+ ━━━\n【当月属性】★伤官月（重点关注）\n【运势概
+ 况】伤官月（特别重点关注月份），需重点注意先生的
+ 身体。\n\n✅ 宜 / 建议活动与佩戴：\n• 重点关注先生身
+ 体健康\n• 旺运色为米色、咖啡色（穿搭可优先选择）\n
+ • 可适当佩戴「木质手饰（首饰）」\n\n⚠️ 忌 / 规避
+ 事项、方位与生肖：\n• 少戴金饰（尽量不戴金）\n• 
+ 格子衣服尽量少穿\n• 尽量不要探望病人/他人\n• 西面
+ 尽量不去\n\n💡 全年常驻提醒：2027 属牛冲太岁（偏重）
+ ，八字火少需重点保养心脏，整体大运平稳。
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0M
+DESCRIPTION:【明日农历八月初一·★伤官月（重点关注）】L
+ isa当月运势与宜忌提醒
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:lisa-lunar-fortune-2027-m09@personal-calendar
+DTSTAMP:20261208T010916Z
+DTSTART;TZID=Asia/Shanghai:20270929T090000
+DTEND;TZID=Asia/Shanghai:20270929T093000
+SUMMARY:【明日农历九月初一·食神月】Lisa当月运势与宜忌
+ 提醒
+DESCRIPTION:📅 明日为 2027 丁未年农历九月初一（公历 2027-0
+ 9-30（周四））\n━━━━━━━━━━━━━━━━━
+ ━━━\n【当月属性】食神月\n【运势概况】食神月，食
+ 神会泄耗自身力量。\n\n✅ 宜 / 建议活动与佩戴：\n• 注
+ 意劳逸结合，避免过度劳累消耗精力\n\n⚠️ 忌 / 规避事
+ 项、方位与生肖：\n• 少戴金饰\n• 北面尽量不去\n• 
+ 少接触属羊的人\n\n💡 全年常驻提醒：2027 属牛冲太岁（
+ 偏重），八字火少需重点保养心脏，整体大运平稳。
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0M
+DESCRIPTION:【明日农历九月初一·食神月】Lisa当月运势与宜
+ 忌提醒
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:lisa-lunar-fortune-2027-m10@personal-calendar
+DTSTAMP:20261208T010916Z
+DTSTART;TZID=Asia/Shanghai:20271028T090000
+DTEND;TZID=Asia/Shanghai:20271028T093000
+SUMMARY:【明日农历十月初一·财运好·防受伤月】Lisa当月
+ 运势与宜忌提醒
+DESCRIPTION:📅 明日为 2027 丁未年农历十月初一（公历 2027-1
+ 0-29（周五））\n━━━━━━━━━━━━━━━━━
+ ━━━\n【当月属性】财运好·防受伤月\n【运势概况】
+ 财运好，但自己容易受伤。\n\n✅ 宜 / 建议活动与佩戴：
+ \n• 注意自己和家人的身体健康\n• 日常活动与出行做
+ 好安全防护\n\n⚠️ 忌 / 规避事项、方位与生肖：\n• 严
+ 防意外受伤\n• 少接触属羊的人\n\n💡 全年常驻提醒：20
+ 27 属牛冲太岁（偏重），八字火少需重点保养心脏，整
+ 体大运平稳。
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0M
+DESCRIPTION:【明日农历十月初一·财运好·防受伤月】Lisa当
+ 月运势与宜忌提醒
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:lisa-lunar-fortune-2027-m11@personal-calendar
+DTSTAMP:20261208T010916Z
+DTSTART;TZID=Asia/Shanghai:20271127T090000
+DTEND;TZID=Asia/Shanghai:20271127T093000
+SUMMARY:【明日农历十一月初一·偏财·旺夫月】Lisa当月运
+ 势与宜忌提醒
+DESCRIPTION:📅 明日为 2027 丁未年农历十一月初一（公历 202
+ 7-11-28（周日））\n━━━━━━━━━━━━━━━━
+ ━━━━\n【当月属性】偏财·旺夫月\n【运势概况】偏
+ 财月，正财、偏财都很旺，也很旺夫。\n\n✅ 宜 / 建议活
+ 动与佩戴：\n• 把握正偏财机遇\n• 多注意长辈身体健
+ 康\n\n⚠️ 忌 / 规避事项、方位与生肖：\n• 西面尽量不
+ 去\n• 少接触属羊的人\n\n💡 全年常驻提醒：2027 属牛冲
+ 太岁（偏重），八字火少需重点保养心脏，整体大运平
+ 稳。
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0M
+DESCRIPTION:【明日农历十一月初一·偏财·旺夫月】Lisa当月
+ 运势与宜忌提醒
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:lisa-lunar-fortune-2027-m12@personal-calendar
+DTSTAMP:20261208T010916Z
+DTSTART;TZID=Asia/Shanghai:20271227T090000
+DTEND;TZID=Asia/Shanghai:20271227T093000
+SUMMARY:【明日农历十二月初一·财运向好月】Lisa当月运势
+ 与宜忌提醒
+DESCRIPTION:📅 明日为 2027 丁未年农历十二月初一（公历 202
+ 7-12-28（周二））\n━━━━━━━━━━━━━━━━
+ ━━━━\n【当月属性】财运向好月\n【运势概况】整体
+ 财运较好。\n\n✅ 宜 / 建议活动与佩戴：\n• 适合佩戴「
+ 木质手饰（首饰）」\n\n⚠️ 忌 / 规避事项、方位与生肖
+ ：\n• 西面尽量不去\n• 少接触属羊的人\n\n💡 全年常
+ 驻提醒：2027 属牛冲太岁（偏重），八字火少需重点保养
+ 心脏，整体大运平稳。
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0M
+DESCRIPTION:【明日农历十二月初一·财运向好月】Lisa当月运
+ 势与宜忌提醒
+END:VALARM
+END:VEVENT
+END:VCALENDAR
